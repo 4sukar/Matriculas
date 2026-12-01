@@ -12,8 +12,8 @@ Node.js 20+, npm, Git e conta no Neon.
 
 ## Instalação
 ```bash
-git clone https://github.com/usuario/repositorio.git
-cd repositorio
+git clone https://github.com/4sukar/Matriculas.git
+cd Matriculas
 npm install
 ```
 
