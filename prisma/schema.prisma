@@ -1,0 +1,63 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  email String @unique
+  senha String
+
+  @@map("usuarios")
+}
+
+model Aluno {
+  id         Int         @id @default(autoincrement())
+  nome       String
+  email      String      @unique
+  matriculas Matricula[] // 1:N com Matricula
+
+  @@map("alunos")
+}
+
+model Disciplina {
+  id           Int     @id @default(autoincrement())
+  nome         String  @unique
+  cargaHoraria Int
+  turmas       Turma[] // 1:N
+
+  @@map("disciplinas")
+}
+
+model Turma {
+  id           Int         @id @default(autoincrement())
+  nome         String
+  ano          Int
+  vagas        Int
+  disciplinaId Int
+  disciplina   Disciplina  @relation(fields: [disciplinaId], references: [id])
+  matriculas   Matricula[]
+
+  @@map("turmas")
+}
+
+// Tabela de junção do N:N entre Aluno e Turma (com atributos próprios: notas)
+model Matricula {
+  id       Int      @id @default(autoincrement())
+  data     DateTime @default(now())
+  nota1    Float?
+  nota2    Float?
+  alunoId  Int
+  turmaId  Int
+  aluno    Aluno    @relation(fields: [alunoId], references: [id], onDelete: Cascade)
+  turma    Turma    @relation(fields: [turmaId], references: [id], onDelete: Cascade)
+
+  @@unique([alunoId, turmaId])
+  @@map("matriculas")
+}
